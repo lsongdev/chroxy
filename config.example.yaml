@@ -1,0 +1,39 @@
+# Copy to config.yaml in the directory passed to chroxy -d.
+inbound:
+  - name: http
+    type: http
+    listen: "127.0.0.1:8888"
+  - name: socks
+    type: socks5
+    listen: "127.0.0.1:1080"
+
+outbound:
+  type: direct
+  udp-targets: []
+
+web:
+  listen: "127.0.0.1:8890"
+
+certificate:
+  # Provide PEM strings or paths relative to the data directory.
+  # ca:
+  #   cert: ca.pem
+  #   key: ca.key
+  sites: []
+  auto-generate: false
+  upstream-ca: "" # Optional additional upstream trust roots.
+  # Experiment only: serve a CVE-2026-114015 malformed leaf followed by the
+  # genuine upstream chain. Requires an explicit inspection.decrypt scope and
+  # only authorized test devices; non-vulnerable TLS clients reject the leaf.
+  # boringfail: false
+  # boringfail-mode: validity  # validity (mitmproxy PR) or tbs-only (MitmCat)
+
+inspection:
+  decrypt: []
+  preview-bytes: 65536
+  dns-targets: []
+
+storage:
+  enabled: true
+  quota-mib: 512
+  max-age: 168h

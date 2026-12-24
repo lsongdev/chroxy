@@ -1,0 +1,78 @@
+# PUBLIC disposable CA fixture for local synthetic tests only.
+# Anyone has this private key. Never trust this CA in an everyday browser or system trust store.
+# Copy to a NEW isolated data directory as config.yaml with permissions 0600.
+# The ordinary proxy and system settings are not changed.
+inbound:
+  - name: http
+    type: http
+    listen: "127.0.0.1:8888"
+  - name: socks
+    type: socks5
+    listen: "127.0.0.1:1080"
+
+outbound:
+  type: direct
+  udp-targets: []
+
+inspection:
+  decrypt: ["*"]
+
+storage:
+  enabled: true
+  quota-mib: 16
+  max-age: 1h
+
+certificate:
+  auto-generate: true
+  ca:
+    cert: |
+      -----BEGIN CERTIFICATE-----
+      MIIC/TCCAeWgAwIBAgIJAIXIOZ02vfXyMA0GCSqGSIb3DQEBCwUAMCoxKDAmBgNV
+      BAMMH0Nocm94eSBQVUJMSUMgVEVTVCBGSVhUVVJFIE9OTFkwHhcNMjYxMjI0MDYz
+      ODI1WhcNMzYxMjIxMDYzODI1WjAqMSgwJgYDVQQDDB9DaHJveHkgUFVCTElDIFRF
+      U1QgRklYVFVSRSBPTkxZMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA
+      xS7YKlAIIPAn7O2VE8rKTexU1tv7EYs/thu1jlpQbmseZTg+AOw+gX7M7AAvQMGO
+      DxenKP0BoRdcDM8IZJ8Wn4OSclBR/sO+1X4QjDfKUHHg4ojHL7AmpJUU/tiC9OD7
+      wrk5aO6EmcDd557bA+uDFWQWaoMyvzq8IBB09p/eNi8RSWglKds7+OQVMQZkUcaA
+      L/TinJX81bYlP/w59XhMnXhu7064vjA6n0SwbqrWKK77Mj6Fbihrc8R7kgLOZ2N6
+      VeIKOC9ZKKZT9CMYerf2HRTyxgU5V4yPFdKvtW1dj3Z7KBM8kAI4CzMKgzJ8GkkK
+      xpcse7AGF4rxQE5IrRrxgQIDAQABoyYwJDASBgNVHRMBAf8ECDAGAQH/AgEAMA4G
+      A1UdDwEB/wQEAwICBDANBgkqhkiG9w0BAQsFAAOCAQEAVy9wr5SC5Sq11ofpZpLp
+      gxA4YjvKtqLWBhc5LZwFpn1rm1U74Q0x0/ni9h4uVagfS6fJOk6zrlc53UE4uTfP
+      2h6hh5O/qLNxmstKAfb6UhSLGSTDm4bR3D30GrgB5VnATzBYUteHqDumD36EO7zD
+      epU2AyX564ozgwB4JaEijadp1h1vvtvbb89h5zVeEnkruKO1H4/WBt+4/iQw8zqM
+      iamMOYarN9omCsicSz8aZu9xMQgRn38yuQOzxvijSIFAFPdNFNQaKRIKDPOj3/J5
+      a1IPRazhEw+UHKXDRqHnV+3KyJaNbrKTOVGPeuuvHRPiI7arXggqMGxBnp4LS9Oc
+      2g==
+      -----END CERTIFICATE-----
+    key: |
+      -----BEGIN PRIVATE KEY-----
+      MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDFLtgqUAgg8Cfs
+      7ZUTyspN7FTW2/sRiz+2G7WOWlBuax5lOD4A7D6BfszsAC9AwY4PF6co/QGhF1wM
+      zwhknxafg5JyUFH+w77VfhCMN8pQceDiiMcvsCaklRT+2IL04PvCuTlo7oSZwN3n
+      ntsD64MVZBZqgzK/OrwgEHT2n942LxFJaCUp2zv45BUxBmRRxoAv9OKclfzVtiU/
+      /Dn1eEydeG7vTri+MDqfRLBuqtYorvsyPoVuKGtzxHuSAs5nY3pV4go4L1koplP0
+      Ixh6t/YdFPLGBTlXjI8V0q+1bV2PdnsoEzyQAjgLMwqDMnwaSQrGlyx7sAYXivFA
+      TkitGvGBAgMBAAECggEBAKVWr0ljjD1aQpAnc06CR3pphYYYNQEz+vtPZsBzuGeu
+      CHGlZFBPx+W7lkb5rKWm5uB+29rBs6EJPlU7MHV29HhS0fRqpyZxqk3IBEYe7dTg
+      eEpbmHHDSdPNcipzD/QXxuMzfxEely95iliSWmGCFItWPnmXg3DX5jEYu4qk6KYS
+      /dzauT7N4g03/WoVcag3+IPOeV4DKPfSgbxTLZJDw4k2CyhBVQ+1WqAGxKTmcGXz
+      BkgpGG3qJvMO+7618tkHs2PlMPnhF3hkO8hB+xSkUZ9TcCJbxxQ7iqiIXaqcenEH
+      6WOTKm4wqopf/eY4X3WTNKJUM71nyE0E0x/nn5jA4nUCgYEA78kL8pycUAGkvD2m
+      otrkFj/uQO/sRoOY/o0hOO5uoMaTBdQswe/SMxfxUi/CqlvMrKTmK3rjbF7jG4fg
+      a+xYRnG2mIG+qYq452IZvaxRLy8mRJeIh6xszQZkrYXecsVkW6RMo+TEwRvdl5fK
+      P82hT6PCRab/YuE4YYtrFz8cTuMCgYEA0oRNnaYYAU0nt2p6sBglTVvL2qaP/hhB
+      5lGQBCWKTawO68WHrBZ76FtM/f4oXTwb6I/pA7YqYzYAt/h/ob5XyqShHVBVk4+e
+      KcKfFTR4+zpKO3Yv1xvmQPLo/PC8xCA4In1BgvVhTcuWIGlSOuu2e8vWzoPgSBs3
+      9xSfEbGr50sCgYEAlMMjUXJOG+jZHhwVjMXGafNhyhHPgXPVcF94dAygv8hSoHQh
+      DHTP8Pjys62D1RM86QMo9WK5Q5uexI7I8cvgfFvCD922vxKcYpjfJWiJuX9D+5wT
+      jTCxE4Xa4jjCaGwENkK5dZjRZIj4Mjtus6TMZk9PkMzpdpwJ0aKgXvy9gEcCgYBP
+      BDf533kNK/+nWcE5TabatYT7yh8sGcDKiXzMAac65kUnfBojnsDdgz+P6pEOBdzX
+      2wR0TzDz0jZM12pYtJBRUJ/k1913KKYOOK3rkKmEaumoDgGA9UjkwghvwJCp8QoA
+      8BDh7eabA7qS6dVipkz1hJpZI6jQh97m0Aew5YaHpwKBgQCqpMMeN7078bNzFBGD
+      gmaIezEyNd8ykCH18gT3IaLLoT6fSjHyg3z/8xhaq1kEqlslwlblHLxghUlUsoWJ
+      85GR5s6M/J6b6960/az71dW0tBWILBP3qrpQZDAPc6z9zQBP6MP0PY473ZgqLQnE
+      zcP8v9zsV53d4zxbWbncdG8tKw==
+      -----END PRIVATE KEY-----
+
+
