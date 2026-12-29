@@ -1,4 +1,5 @@
 import { html, render, useEffect, useLayoutEffect, useRef, useState } from 'https://cdn.jsdelivr.net/gh/lsongdev/scripts@acc3e822678301b1f8185bd5f1d7385061b3d7ec/react/react.js';
+import { bindSplitter } from 'https://cdn.jsdelivr.net/gh/lsongdev/scripts@acc3e822678301b1f8185bd5f1d7385061b3d7ec/dom/resizable.js';
 import { Inspector, StatusBar, Toolbar, TrafficList, noFilters } from './workbench.js';
 
 async function api(path, options = {}) {
@@ -28,6 +29,7 @@ function scrollAnchor(view) {
 function Traffic() {
   const [updatingCapture, setUpdatingCapture] = useState(false);
   const rowFocus = useRef(null);
+  const divider = useRef(null);
   const [filters, setFilters] = useState(noFilters);
   const [filterKey, setFilterKey] = useState(0);
   const [records, setRecords] = useState([]);
@@ -54,6 +56,17 @@ function Traffic() {
     api('/api/status', { signal: controller.signal }).then(res => res.json()).then(setStats).catch(() => {});
     return () => controller.abort();
   }, []);
+
+  useLayoutEffect(() => {
+    if (!divider.current) return;
+    return bindSplitter(divider.current, {
+      initialRatio: 0.57,
+      minBefore: 420,
+      minAfter: 310,
+      media: '(min-width: 801px)',
+      storageKey: 'chroxy.traffic-split',
+    });
+  }, [selected]);
 
   useLayoutEffect(() => {
     const view = table.current;
@@ -227,6 +240,8 @@ function Traffic() {
         records=${records} busy=${busy} error=${error} table=${table}
         selected=${selected} select=${select}
         followLive=${followLive} toggleFollow=${() => setFollowLive(value => !value)} stopFollow=${() => setFollowLive(false)} />
+      ${selected && html`<div class="panel-divider" ref=${divider}
+        aria-label="Resize Traffic and Inspector panels" title="Drag to resize or double-click to reset"></div>`}
       ${selected && html`<${Inspector} key=${selected} selected=${selected} record=${detail} error=${detailError}
         showConnection=${showConnection} close=${closeSelection}
         loadPreview=${loadPreview} />`}
